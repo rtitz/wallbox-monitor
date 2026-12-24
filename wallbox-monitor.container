@@ -1,0 +1,27 @@
+[Unit]
+Description=Wallbox Monitor Service
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/wallbox-monitor:latest
+ContainerName=wallbox-monitor
+
+# Published Prometheus metrics port
+PublishPort=2114:2114
+
+# Environment variables
+Environment=TZ=Europe/Berlin
+
+# Persistent log storage
+Volume=/mnt/storage/app-data/wallbox-monitor:/app/log
+
+# Send container stdout/stderr directly to systemd journald
+LogDriver=journald
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
