@@ -10,11 +10,17 @@ ContainerName=wallbox-monitor
 # Published Prometheus metrics port
 PublishPort=2114:2114
 
+UserNS=auto
+NoNewPrivileges=true
+DropCapability=ALL
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid,size=64M
+
 # Environment variables
 Environment=TZ=Europe/Berlin
 
 # Persistent log storage
-Volume=/mnt/storage/app-data/wallbox-monitor:/app/log
+Volume=/mnt/storage/app-data/wallbox-monitor/data:/app/log:U
 
 # Send container stdout/stderr directly to systemd journald
 LogDriver=journald
@@ -22,6 +28,7 @@ LogDriver=journald
 [Service]
 Restart=always
 RestartSec=10
+MemoryMax=128M
 
 [Install]
 WantedBy=multi-user.target

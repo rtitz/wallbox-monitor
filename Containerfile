@@ -1,8 +1,9 @@
 # --- Stage 1: Build the Go application ---
-FROM docker.io/library/golang:1.27.2-alpine AS builder
+FROM docker.io/library/golang:1.27-alpine AS builder
 
 # Set the working directory inside the container
 WORKDIR /app
+ENV GOTOOLCHAIN=auto
 
 # Copy dependency files first to leverage Docker build caching
 COPY src/go.mod src/go.sum ./
@@ -20,7 +21,7 @@ RUN go_var_path="main.BuildNumber" && \
     CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s -X $go_var_path=$build_number" -o wallbox-monitor .
 
 # --- Stage 2: Final lightweight image ---
-FROM alpine:latest
+FROM docker.io/library/alpine:latest
 
 WORKDIR /app
 

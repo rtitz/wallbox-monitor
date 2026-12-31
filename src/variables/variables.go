@@ -17,7 +17,7 @@ func getEnv[T any](key string, fallback T) T {
 // App information
 const (
 	AppName    = "wallbox-monitor"
-	AppVersion = "1.0.8"
+	AppVersion = "1.0.9"
 )
 
 // Configuration constants
